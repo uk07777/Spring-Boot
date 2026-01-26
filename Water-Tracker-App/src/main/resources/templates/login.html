@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Login</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+        min-height: 100vh;
+        background-color: #e3f2fd; /* light blue */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        background: white;
+        padding: 35px;
+        width: 100%;
+        max-width: 380px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .title {
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+  <h4 class="title">Login</h4>
+
+  <p class="text-danger text-center" th:if="${param.error}">
+    Invalid email or password
+  </p>
+
+  <p class="text-success text-center" th:if="${param.logout}">
+    Logged out successfully
+  </p>
+
+  <form th:action="@{/login}" method="post">
+
+    <input class="form-control mb-3"
+           name="username"
+           placeholder="Email"
+           required>
+
+    <input type="password"
+           class="form-control mb-3"
+           name="password"
+           placeholder="Password"
+           required>
+
+    <button class="btn btn-primary w-100">Login</button>
+
+  </form>
+
+  <div class="text-center mt-3">
+    New user?
+    <a href="/signup">Create account</a>
+  </div>
+
+</div>
+
+</body>
+</html>
